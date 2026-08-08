@@ -1,10 +1,21 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const ContactModal = () => {
+interface ContactModalProps {
+  triggerClassName?: string;
+  triggerLabel?: string;
+}
+
+const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const toggleModal = () => {
     setIsOpen(!isOpen);
@@ -48,17 +59,18 @@ const ContactModal = () => {
   return (
     <>
       {/* BOUTON DÉCLENCHEUR */}
-      <button 
+      <button
         onClick={toggleModal}
-        className="bg-askia-blue text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all shadow-xl shadow-askia-blue/20 text-sm md:text-base"
+        className={triggerClassName ?? "bg-askia-blue text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all shadow-xl shadow-askia-blue/20 text-sm md:text-base"}
       >
-        Discutons de votre projet
+        {triggerLabel ?? "Discutons de votre projet"}
       </button>
 
-      <AnimatePresence>
-        {isOpen && (
+      {mounted && createPortal(
+        <AnimatePresence>
+          {isOpen && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6">
-            
+
             {/* Overlay (Flou d'arrière-plan) */}
             <motion.div 
               initial={{ opacity: 0 }}
@@ -170,8 +182,10 @@ const ContactModal = () => {
               </div>
             </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 };

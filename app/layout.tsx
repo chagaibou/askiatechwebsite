@@ -47,9 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
 
             {/* BOUTON CONTACT (Caché sur petit mobile, visible dès 'sm') */}
-            <button className="hidden sm:block bg-accent text-white px-5 py-2 md:px-6 md:py-2.5 rounded-full font-bold text-sm md:text-base hover:scale-105 transition-transform shadow-lg shadow-accent/20">
-              Contact
-            </button>
+            <div className="hidden sm:block">
+              <ContactModal
+                triggerClassName="bg-accent text-white px-5 py-2 md:px-6 md:py-2.5 rounded-full font-bold text-sm md:text-base hover:scale-105 transition-transform shadow-lg shadow-accent/20"
+                triggerLabel="Contact"
+              />
+            </div>
 
             {/* BOUTON BURGER (Visible uniquement sur mobile) */}
             <button 
@@ -68,9 +71,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/services" onClick={() => setIsMenuOpen(false)}>Services</a>
                 <a href="/about" onClick={() => setIsMenuOpen(false)}>À propos</a>
                 <a href="/realisations" onClick={() => setIsMenuOpen(false)}>Réalisations</a>
-                <button className="bg-accent text-white w-full py-3 rounded-xl mt-2">
-                  Contactez-nous
-                </button>
+                <ContactModal
+                  triggerClassName="bg-accent text-white w-full py-3 rounded-xl mt-2"
+                  triggerLabel="Contactez-nous"
+                />
               </nav>
             </div>
           )}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
+import ContactModal from "@/components/ContactModal";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -34,9 +35,12 @@ export default function Navbar() {
           <Link href="/realisations" className="hover:text-accent transition-colors">Réalisations</Link>
         </nav>
 
-        <button className="hidden sm:block bg-accent text-white px-6 py-2.5 rounded-full font-bold hover:scale-105 transition-transform">
-          Contact
-        </button>
+        <div className="hidden sm:block">
+          <ContactModal
+            triggerClassName="bg-accent text-white px-6 py-2.5 rounded-full font-bold hover:scale-105 transition-transform"
+            triggerLabel="Contact"
+          />
+        </div>
 
         <button className="md:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
           {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
@@ -48,7 +52,10 @@ export default function Navbar() {
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Accueil</Link>
           <Link href="/services" onClick={() => setIsMenuOpen(false)}>Services</Link>
           <Link href="/about" onClick={() => setIsMenuOpen(false)}>À propos</Link>
-          <button className="bg-accent text-white w-full py-3 rounded-xl">Contactez-nous</button>
+          <ContactModal
+            triggerClassName="bg-accent text-white w-full py-3 rounded-xl"
+            triggerLabel="Contactez-nous"
+          />
         </div>
       )}
     </header>
