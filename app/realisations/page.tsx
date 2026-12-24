@@ -2,28 +2,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import ContactModal from '@/components/ContactModal';
+import { signature } from '@/lib/catalogue';
 
 const projects = [
   {
-    cat: "Developpement Web",
+    cat: "Développement web",
     title: "Serere Voyage",
     image: "/appreservation.jpeg",
-    desc: "Application Web pour la réservation des voyages et visa pour l'agence serereVoyage.",
-    stat: "Efficiency +40%"
+    desc: "Application Web pour la réservation des voyages et visa pour l'agence serereVoyage."
   },
   {
-    cat: "Developpement Web",
+    cat: "Développement web",
     title: "Portfolio Graphiste",
     image: "/graphiste.png",
-    desc: "Site vitrine élégant présentant une galerie de réalisations et facilitant la collaboration client.",
-    stat: "50+ Diplômés"
+    desc: "Site vitrine élégant présentant une galerie de réalisations et facilitant la collaboration client."
   },
   {
     cat: "Data",
     title: "Analyse Réfugiés Mali",
     image: "/refugie.jpg",
-    desc: "Analyse des données humanitaires (HCR) pour optimiser l'aide aux déplacés.",
-    stat: "Sécurité 100%"
+    desc: "Analyse des données humanitaires (HCR) pour optimiser l'aide aux déplacés."
   }
 ];
 
@@ -45,7 +43,7 @@ const RealisationsPage = () => {
               Nos <span className="text-askia-teal">Réalisations</span>.
             </h1>
             <p className="text-slate-400 text-sm md:text-base leading-relaxed">
-              ASKIA-Tech transforme des idées complexes en solutions numériques tangibles.
+              {signature}
             </p>
           </motion.div>
         </div>
