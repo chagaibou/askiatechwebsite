@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { servicesFormulaire } from '@/lib/catalogue';
 
 interface ContactModalProps {
   triggerClassName?: string;
@@ -91,7 +92,7 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
               <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-white sticky top-0 z-10">
                 <div>
                   <h3 className="text-xl font-bold text-askia-blue">Nouveau Projet</h3>
-                  <p className="text-slate-500 text-xs">L'expertise ASKIA-Tech à votre écoute.</p>
+                  <p className="text-slate-500 text-xs">L'expertise AskiaTech à votre écoute.</p>
                 </div>
                 <button 
                   onClick={toggleModal}
@@ -146,10 +147,9 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
                         name="service"
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-askia-teal outline-none text-askia-blue appearance-none"
                       >
-                        <option>Data Science / IA</option>
-                        <option>Académie Numérique</option>
-                        <option>Transformation Digitale</option>
-                        <option>Autre Projet</option>
+                        {servicesFormulaire.map((s) => (
+                          <option key={s}>{s}</option>
+                        ))}
                       </select>
                     </div>
 

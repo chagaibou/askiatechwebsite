@@ -6,6 +6,7 @@ import { Inter, Roboto } from "next/font/google";
 import { Menu, X } from "lucide-react"; // Pensez à faire : pnpm add lucide-react
 import "./globals.css";
 import ContactModal from '@/components/ContactModal';
+import { slogan } from '@/lib/catalogue';
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const roboto = Roboto({ weight: ["400", "700"], subsets: ["latin"], variable: "--font-roboto" });
@@ -42,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/" className="hover:text-accent transition-colors text-sm lg:text-base">Accueil</a>
               <a href="/services" className="hover:text-accent transition-colors text-sm lg:text-base">Services</a>
               <a href="/about" className="hover:text-accent transition-colors text-sm lg:text-base">À propos</a>
-              <a href="/formations" className="hover:text-accent transition-colors text-sm lg:text-base">Formations</a>
               <a href="/realisations" className="hover:text-accent transition-colors text-sm lg:text-base">Réalisations</a>
             </nav>
 
@@ -99,8 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </span>
         </div>
         <p className="text-white/70 text-sm leading-relaxed max-w-xs">
-          L'intelligence d'hier, la technologie d'aujourd'hui. 
-          Expertise en transformation digitale et formation à Bamako.
+          {slogan}
         </p>
       </div>
 
@@ -112,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="/services" className="text-white/80 hover:text-white transition-colors text-sm">Services</a>
           <a href="/about" className="text-white/80 hover:text-white transition-colors text-sm">À propos</a>
           <a href="/realisations" className="text-white/80 hover:text-white transition-colors text-sm">Réalisations</a>
+          <a href="/formations" className="text-white/80 hover:text-white transition-colors text-sm">Formations</a>
         </nav>
       </div>
 
@@ -141,7 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
     {/* Ligne de copyright finale */}
     <div className="pt-8 border-t border-white/10 text-center text-xs text-white/40">
-      <p>© {new Date().getFullYear()} ASKIA-Tech. Tous droits réservés.</p>
+      <p>© {new Date().getFullYear()} AskiaTech. Tous droits réservés.</p>
     </div>
   </div>
 </footer>

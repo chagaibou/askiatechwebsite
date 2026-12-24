@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
+import { domaines, presentation, principes, slogan } from "@/lib/catalogue";
 
 export default function Home() {
   return (
@@ -20,26 +22,24 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="space-y-4" 
           >
-            <div className="inline-block px-3 py-1 rounded-full bg-askia-gray text-askia-blue text-[10px] font-bold uppercase tracking-widest border border-askia-teal/10">
-              Expertise Numérique
-            </div>
-
             <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-askia-blue leading-tight">
-              L'intelligence d'hier, <br />
-              <span className="text-askia-teal italic">la technologie</span> d'aujourd'hui.
+              Développement web et <span className="text-askia-teal">logiciels de gestion</span>
             </h1>
 
-            <p className="text-sm md:text-base text-slate-500 max-w-sm leading-relaxed font-sans">
-              Transformation digitale et formations tech de pointe à Bamako pour propulser votre entreprise.
+            <p className="text-lg text-askia-blue font-medium">{slogan}</p>
+
+            <p className="text-sm md:text-base text-slate-500 max-w-md leading-relaxed font-sans">
+              Des sites web professionnels, des applications métier et des solutions de gestion pour accompagner
+              les PME, les ONG et les organisations dans leur transformation numérique.
             </p>
 
             <div className="flex items-center gap-6 pt-2">
-              <button className="bg-askia-blue text-white px-7 py-2.5 rounded-full font-bold hover:shadow-lg transition-all text-xs">
-                 <a href="/services">Nos Services</a>
-              </button>
-              <button className="text-askia-blue font-bold text-xs hover:text-askia-teal transition-colors flex items-center gap-2">
-                En savoir plus <span className="text-lg">→</span>
-              </button>
+              <Link href="/services" className="bg-askia-blue text-white px-7 py-3 rounded-full font-bold hover:shadow-lg transition-all text-sm">
+                Nos services
+              </Link>
+              <Link href="/about" className="text-askia-blue font-bold text-sm hover:text-askia-teal transition-colors">
+                Qui sommes-nous ?
+              </Link>
             </div>
           </motion.div>
 
@@ -60,108 +60,60 @@ export default function Home() {
           >
             <div className="relative w-full max-w-sm aspect-video lg:aspect-[1.4] rounded-xl overflow-hidden shadow-2xl border border-askia-gray bg-white">
               <Image 
-                src="/hero.png" 
-                alt="ASKIA-Tech"
+                src="/about.png"
+                alt="Trois professionnels devant des tableaux de bord de gestion"
                 fill
                 className="object-cover"
                 priority
               />
-            </div>
-
-            <div className="absolute -bottom-3 right-8 bg-white p-2 rounded-lg shadow-md border border-askia-gray flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-askia-teal animate-pulse" />
-              <span className="text-[10px] font-bold text-askia-blue uppercase">Live at Bamako</span>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ==========================================
-          2. SECTION À PROPOS (Clean & Spaced)
-          ========================================== */}
-      <section className="container mx-auto px-8 md:px-16 lg:px-24 py-16 lg:py-24 bg-white">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          
-          {/* VISUEL À PROPOS (Apparition au scroll) */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="relative order-2 lg:order-1"
-          >
-            <div className="relative aspect-video max-w-md mx-auto">
-              {/* Fond décoratif gris */}
-              <div className="absolute inset-0 bg-askia-gray rounded-3xl rotate-3 translate-x-3 translate-y-3" />
-              {/* Cadre de l'image */}
-              <div className="absolute inset-0 bg-white border border-askia-gray rounded-3xl shadow-sm overflow-hidden flex items-center justify-center">
-                 <Image 
-                src="/apropos_askia.jpg" 
-                alt="ASKIA-Tech"
-                fill
-                className="object-cover"
-                priority
-              />
-              </div>
-              {/* Badge flottant */}
-              <div className="absolute -top-4 -right-4 bg-askia-teal text-white px-5 py-3 rounded-2xl shadow-xl font-bold">
-                <p className="text-2xl leading-none">05+</p>
-                <p className="text-[9px] uppercase tracking-tighter">Ans d'expérience</p>
-              </div>
-            </div>
-          </motion.div>
+      {/* 2. DOMAINES D'EXPERTISE */}
+      <section className="container mx-auto px-8 md:px-16 lg:px-24 py-16 lg:py-24">
+        <h2 className="font-heading text-3xl md:text-4xl font-bold text-askia-blue leading-tight mb-10">
+          Nos domaines d&apos;expertise
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {domaines.map((d) => (
+            <Link
+              key={d.id}
+              href={`/services#${d.id}`}
+              className="rounded-3xl border border-askia-gray p-6 hover:border-askia-teal hover:shadow-lg transition-all"
+            >
+              <h3 className="text-lg font-bold text-askia-blue mb-2">{d.titreCourt}</h3>
+              <p className="text-sm text-slate-500 leading-relaxed">{d.resume}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-          {/* TEXTE À PROPOS */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6 order-1 lg:order-2"
-          >
-            <div className="space-y-3">
-              <h2 className="text-askia-teal font-bold text-xs uppercase tracking-[0.2em]">
-                Qui sommes-nous ?
-              </h2>
-              <h3 className="font-heading text-3xl md:text-4xl font-bold text-askia-blue leading-tight">
-                Accélérateur de <span className="text-askia-teal">progrès technologique</span> au Mali.
-              </h3>
-            </div>
-
-            <div className="space-y-4 text-slate-500 text-sm md:text-base leading-relaxed font-sans">
-              <p>
-                <strong>ASKIA-Tech </strong>est né d'une volonté forte : former les jeunes et les professionnels 
-                aux métiers du numérique en leur offrant des formations de haute qualité, résolument orientées vers la pratique.
-                 Nous sommes le partenaire stratégique des entreprises, 
-                ONG et institutions dans leur quête de transformation digitale.
-              </p>
-              <p>
-                <strong>Notre Mission </strong>: Façonner la future génération de talents en Informatique et en Intelligence Artificielle en Afrique. 
-                Nous nous engageons à fournir des solutions technologiques innovantes,
-                 conçues pour être parfaitement adaptées à nos réalités locales.
-
-              </p>
-            </div>
-
-            {/* Points clés en grille */}
-            <div className="grid grid-cols-2 gap-6 pt-4">
-              {[
-                { label: "Innovation", text: "Solutions de pointe" },
-                { label: "Formation", text: "Maîtrise réelle des outils." },
-                { label: "Sur-mesure", text: "Projets personnalisés" },
-                { label: "Professionnalisme", text: "Excellence Opérationnelle" }
-              ].map((item, i) => (
-                <div key={i} className="flex flex-col gap-1">
-                  <span className="text-askia-blue font-bold text-xs">{item.label}</span>
-                  <span className="text-slate-400 text-[11px]">{item.text}</span>
-                </div>
+      {/* 3. QUI SOMMES-NOUS */}
+      <section className="bg-slate-50 py-16 lg:py-24">
+        <div className="container mx-auto px-8 md:px-16 lg:px-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          <div className="space-y-4 text-slate-600 leading-relaxed">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-askia-blue leading-tight">
+              Qui sommes-nous ?
+            </h2>
+            {presentation.map((texte) => (
+              <p key={texte}>{texte}</p>
+            ))}
+          </div>
+          <div>
+            <h3 className="font-bold text-askia-blue text-lg mb-6">Notre approche repose sur trois principes</h3>
+            <ul className="space-y-5">
+              {principes.map((p) => (
+                <li key={p.titre} className="border-l-2 border-askia-teal pl-5">
+                  <p className="font-bold text-askia-blue">{p.titre}</p>
+                  <p className="text-sm text-slate-500">{p.texte}</p>
+                </li>
               ))}
-            </div>
-          </motion.div>
-
+            </ul>
+          </div>
         </div>
       </section>
-
 
       <section className="bg-white py-20 lg:py-32 border-t border-askia-gray/30 overflow-hidden">
   <div className="container mx-auto px-8 md:px-16 lg:px-24">
@@ -173,7 +125,7 @@ export default function Home() {
           Portfolio
         </h2>
         <h3 className="font-heading text-3xl md:text-4xl font-bold text-askia-blue leading-tight">
-          Nos<span className="text-askia-teal">Réalisations</span>.
+          Nos <span className="text-askia-teal">Réalisations</span>.
         </h3>
       </div>
       <div className="hidden md:flex gap-2">
@@ -185,25 +137,22 @@ export default function Home() {
     <div className="flex overflow-x-auto gap-8 pb-12 scrollbar-hide -mx-4 px-4 snap-x snap-mandatory">
       {[
         {
-          cat: "Developpement Web",
+          cat: "Développement web",
           title: "Serere Voyage",
           image: "/appreservation.jpeg",
-          desc: "Application Web pour la réservation des voyages et visa pour l'agence de voyage serereVoyage",
-          stat: "Efficiency +40%"
+          desc: "Application Web pour la réservation des voyages et visa pour l'agence de voyage serereVoyage"
         },
         {
-          cat: "Developpement Web",
+          cat: "Développement web",
           title: "Site Vitrine pour Graphiste",
           image: "/graphiste.png",
-          desc: "Site vitrine élegant présentant le graphiste et une galerie de réalisations graphiques et facilitant la collaboration avec ses clients",
-          stat: "50+ Diplômés"
+          desc: "Site vitrine élegant présentant le graphiste et une galerie de réalisations graphiques et facilitant la collaboration avec ses clients"
         },
         {
           cat: "Data",
-          title: "Analyse des données sur les refugiés au Mali",
+          title: "Analyse des données sur les réfugiés au Mali",
           image: "/refugie.jpg",
-          desc: "Analsye des données humanitaires(HCR) pour aider les ong à optimiser l'aide humanitaire aux déplacés",
-          stat: "Sécurité 100%"
+          desc: "Analyse des données humanitaires(HCR) pour aider les ong à optimiser l'aide humanitaire aux déplacés"
         }
       ].map((project, i) => (
         <motion.div
@@ -237,8 +186,7 @@ export default function Home() {
                 {project.desc}
               </p>
               
-              <div className="pt-6 border-t border-askia-gray/50 mt-4 flex justify-between items-center">
-                <span className="text-xs font-bold text-askia-blue/60 uppercase tracking-tighter">{project.stat}</span>
+              <div className="pt-6 border-t border-askia-gray/50 mt-4 flex justify-end items-center">
                 <div className="w-10 h-10 rounded-full bg-askia-blue text-white flex items-center justify-center group-hover:bg-askia-teal transition-all duration-300">
                   <span className="text-lg">→</span>
                 </div>
@@ -271,13 +219,13 @@ export default function Home() {
         {
           name: "Agence SereVoyage",
           role: "Gérant",
-          text: "Nous avions besoin d'une solution de réservation moderne pour notre agence de voyage basée à Bamako. ASKIA-Tech a développé une application sur mesure qui a transformé notre façon de travailler",
+          text: "Nous avions besoin d'une solution de réservation moderne pour notre agence de voyage basée à Bamako. AskiaTech a développé une application sur mesure qui a transformé notre façon de travailler",
           initials: "AS"
         },
         {
           name: "Dr Aissata Diallo",
           role: "Doctorante en SST",
-          text: "Travailler avec Askiatech a été déterminant pour la réussite de mon mémoire , plus qu'un encadreur, c'est un expert pédagogue qui sait rendre accessible des sujets complexes avec une patience remarquable. ",
+          text: "Travailler avec AskiaTech a été déterminant pour la réussite de mon mémoire , plus qu'un encadreur, c'est un expert pédagogue qui sait rendre accessible des sujets complexes avec une patience remarquable. ",
           initials: "AD"
         },
        
