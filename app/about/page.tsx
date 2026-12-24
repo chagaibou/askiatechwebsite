@@ -53,25 +53,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION CHIFFRES CLÉS */}
-      <section className="py-20 bg-slate-50 border-y border-slate-100">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {[
-              { label: "Projets livrés", value: "50+" },
-              { label: "Experts Tech", value: "5" },
-              { label: "Apprenants formés", value: "200+" },
-              { label: "Satisfaction Client", value: "98%" },
-            ].map((stat, i) => (
-              <div key={i} className="space-y-2">
-                <div className="text-4xl font-bold text-primary">{stat.value}</div>
-                <div className="text-sm text-slate-500 font-medium uppercase tracking-tighter">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* NOS CLIENTS */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">

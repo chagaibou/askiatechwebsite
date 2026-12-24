@@ -12,6 +12,7 @@ interface ContactModalProps {
 const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [erreur, setErreur] = useState('');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -33,6 +34,7 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
       email: formData.get('email'),
       service: formData.get('service'),
       message: formData.get('message'),
+      site_web: formData.get('site_web'),
     };
 
     try {
@@ -50,9 +52,12 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
           setStatus('idle');
         }, 3000);
       } else {
+        const reponse = await response.json().catch(() => null);
+        setErreur(response.status === 400 || response.status === 429 ? reponse?.error ?? '' : '');
         setStatus('error');
       }
-    } catch (error) {
+    } catch {
+      setErreur('');
       setStatus('error');
     }
   };
@@ -118,12 +123,17 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
                   </motion.div>
                 ) : (
                   <form className="space-y-4" onSubmit={handleSubmit}>
+                    {/* Champ piège : invisible pour les visiteurs, rempli par les robots */}
+                    <div className="hidden" aria-hidden="true">
+                      <input name="site_web" type="text" tabIndex={-1} autoComplete="off" />
+                    </div>
                     
                     <div className="space-y-1.5">
                       <label className="text-[10px] font-bold text-askia-blue uppercase tracking-wider">Nom complet</label>
                       <input 
                         name="name"
                         required
+                        maxLength={100}
                         type="text" 
                         placeholder="Ex: Moussa Diarra" 
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-askia-teal focus:bg-white outline-none transition-all text-askia-blue" 
@@ -135,6 +145,7 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
                       <input 
                         name="email"
                         required
+                        maxLength={200}
                         type="email" 
                         placeholder="contact@entreprise.com" 
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-askia-teal focus:bg-white outline-none transition-all text-askia-blue" 
@@ -158,6 +169,7 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
                       <textarea 
                         name="message"
                         required
+                        maxLength={5000}
                         rows={3} 
                         placeholder="Comment pouvons-nous vous aider ?" 
                         className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 md:p-4 text-sm focus:ring-2 focus:ring-askia-teal focus:bg-white outline-none resize-none transition-all text-askia-blue"
@@ -173,8 +185,13 @@ const ContactModal = ({ triggerClassName, triggerLabel }: ContactModalProps) => 
                     </button>
 
                     {status === 'error' && (
-                      <p className="text-red-500 text-xs text-center font-medium">
-                        Une erreur est survenue. Veuillez réessayer.
+                      <p role="alert" className="text-red-600 text-sm text-center font-medium">
+                        {erreur || (
+                          <>
+                            Votre message n&apos;a pas pu être envoyé. Réessayez, ou appelez-nous au{" "}
+                            <a href="tel:+22399640404" className="underline whitespace-nowrap">+223 99 64 04 04</a>.
+                          </>
+                        )}
                       </p>
                     )}
                   </form>
